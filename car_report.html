@@ -91,8 +91,6 @@
     background: #fff;
     border: 1px solid #e2e6ea;
     border-radius: 0;
-    display: grid;
-    grid-template-columns: 340px 1fr;
     overflow: hidden;
   }
   .car-card:last-child { border-radius: 0 0 10px 10px; }
@@ -102,20 +100,17 @@
   .card-gallery {
     background: #111;
     position: relative;
-    min-height: 240px;
-    display: flex;
-    flex-direction: column;
+    margin: 0 0 20px;
   }
-  .gallery { position: relative; flex: 1; overflow: hidden; }
-  .slide { display: none; height: 100%; }
-  .slide.active { display: block; height: 100%; }
-  .slide a { display: block; height: 100%; }
+  .gallery { position: relative; overflow: hidden; }
+  .slide { display: none; }
+  .slide.active { display: block; }
+  .slide a { display: block; }
   .slide img {
     width: 100%;
-    height: 100%;
+    height: 360px;
     object-fit: cover;
     object-position: center;
-    min-height: 220px;
     display: block;
     transition: opacity .2s;
   }
@@ -248,8 +243,7 @@
 
   /* ── Responsive ── */
   @media (max-width: 700px) {
-    .car-card { grid-template-columns: 1fr; }
-    .card-gallery { min-height: 200px; }
+    .slide img { height: 220px; }
     .pros-cons { grid-template-columns: 1fr; }
     .section { margin-top: 28px; }
   }
@@ -275,8 +269,14 @@
     <div class="cars-list">
       
     <article class="car-card" id="genesis_electrified_gv70">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#1a6496">BEV</span>
+          <h2>Genesis Electrified GV70</h2>
+          <p class="specs">Base MSRP: $65,875 · 429 hp · 236 mi range · 0–60 in 4.1s</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:Genesis_Electrified_GV70_1X7A5742.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/genesis_electrified_gv70/Genesis Electrified GV70 1X7A5742.jpg"
@@ -301,13 +301,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#1a6496">BEV</span>
-          <h2>Genesis Electrified GV70</h2>
-          <p class="specs">Base MSRP: $65,875 · 429 hp · 236 mi range · 0–60 in 4.1s</p>
+          
         </div>
         <p class="desc">The Electrified GV70 is the standout value play in the luxury EV segment. Genesis has taken its already-polished GV70 platform and electrified it brilliantly — the result is a car that punches well above its price point. The interior is lavish for the money, with soft-touch surfaces, crest-shaped lighting accents, and a dual-screen setup that feels genuinely premium. The powertrain is punchy and confident, with a Boost Mode that briefly unlocks 483 hp for spirited passing. Fast-charging on the 800V architecture (10–80% in ~18 minutes) is among the quickest in the segment.</p>
         <div class="pros-cons">
@@ -323,8 +317,14 @@
       </div>
     </article>
     <article class="car-card" id="audi_q6_etron">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#1a6496">BEV</span>
+          <h2>Audi Q6 e-tron Quattro</h2>
+          <p class="specs">Base MSRP: $65,095 · 422 hp · 307 mi range · 0–60 in 4.9s</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_IAA_2023_1X7A0303.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/audi_q6_etron/Audi Q6 e-tron IAA 2023 1X7A0303.jpg"
@@ -349,13 +349,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#1a6496">BEV</span>
-          <h2>Audi Q6 e-tron Quattro</h2>
-          <p class="specs">Base MSRP: $65,095 · 422 hp · 307 mi range · 0–60 in 4.9s</p>
+          
         </div>
         <p class="desc">The Q6 e-tron is Audi&#x27;s most compelling EV yet, built on the PPE platform it shares with the Porsche Macan Electric. It offers the longest real-world range of any EV in this class alongside one of the fastest DC charging speeds available (270 kW, 10–80% in ~21 min). The cabin is quintessentially Audi — restrained, precise, and beautifully constructed, with a panoramic MMI touchscreen system that sets a new standard for in-car tech. Ride quality is composed and refined; it&#x27;s a car that makes long highway miles feel effortless rather than exciting.</p>
         <div class="pros-cons">
@@ -371,8 +365,14 @@
       </div>
     </article>
     <article class="car-card" id="porsche_macan_electric">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#1a6496">BEV</span>
+          <h2>Porsche Macan 4 Electric</h2>
+          <p class="specs">Base MSRP: $78,800 · 402 hp · ~300 mi range · 0–60 in 4.9s</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:Porsche_Macan_4_IMG_2153.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/porsche_macan_electric/Porsche Macan 4 IMG 2153.jpg"
@@ -397,13 +397,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#1a6496">BEV</span>
-          <h2>Porsche Macan 4 Electric</h2>
-          <p class="specs">Base MSRP: $78,800 · 402 hp · ~300 mi range · 0–60 in 4.9s</p>
+          
         </div>
         <p class="desc">If driving feel is your north star, the Macan Electric is the answer. It&#x27;s the benchmark for how an electric compact SUV should handle — steering is sharp and communicative, body roll is well-controlled, and the throttle response is immediate in a way that makes every on-ramp feel rewarding. The Porsche DNA is unmistakable. Range is competitive (~300 miles) and the 270 kW DC charging is among the fastest in class. The trade-off is price: the Macan 4 Electric starts nearly $14k above the Genesis and Audi, and a well-equipped example easily clears $90k. Cargo space is also the tightest of the group at 17.5 cu ft.</p>
         <div class="pros-cons">
@@ -419,8 +413,14 @@
       </div>
     </article>
     <article class="car-card" id="acura_zdx">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#1a6496">BEV</span>
+          <h2>Acura ZDX</h2>
+          <p class="specs">Base MSRP: ~$64,500 · 340 hp · 288 mi range · 0–60 in ~5.0s</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:Acura_ZDX_Concept_02.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/acura_zdx/Acura ZDX Concept 02.jpg"
@@ -445,13 +445,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        <p class="img-note">⚠ Images shown are visual reference; 2024 ZDX has limited Wikimedia coverage.</p>
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#1a6496">BEV</span>
-          <h2>Acura ZDX</h2>
-          <p class="specs">Base MSRP: ~$64,500 · 340 hp · 288 mi range · 0–60 in ~5.0s</p>
+          <p class="img-note">⚠ Images shown are visual reference; 2024 ZDX has limited Wikimedia coverage.</p>
         </div>
         <p class="desc">The ZDX is the natural step-up if you love your RDX and want to stay in the Acura family. It brings the brand&#x27;s signature combination of tech, comfort, and value to the EV segment — and at ~$64,500 it&#x27;s the most accessible entry point here. Built on GM&#x27;s Ultium platform, it offers 288 miles of range and a spacious, comfortable interior that will feel immediately familiar to RDX owners. It&#x27;s not the most thrilling driver&#x27;s car in the group, but it&#x27;s refined and composed, with strong over-the-air update support. Charging speed lags behind the 800V competition, so road trips require more planning.</p>
         <div class="pros-cons">
@@ -476,8 +470,14 @@
     <div class="cars-list">
       
     <article class="car-card" id="lexus_nx_450h_plus">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#2e7d32">PHEV</span>
+          <h2>Lexus NX 450h+</h2>
+          <p class="specs">Base MSRP: $57,200 · 302 hp · 37 mi EV range · 84 MPGe / 36 mpg</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:Lexus-NX-450h%2B2021.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/lexus_nx_450h_plus/Lexus-NX-450h+2021.jpg"
@@ -502,13 +502,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#2e7d32">PHEV</span>
-          <h2>Lexus NX 450h+</h2>
-          <p class="specs">Base MSRP: $57,200 · 302 hp · 37 mi EV range · 84 MPGe / 36 mpg</p>
+          
         </div>
         <p class="desc">The NX 450h+ is the most serene choice in the group. Lexus has built a PHEV that prioritizes refinement over excitement — the powertrain transitions between electric and hybrid mode almost imperceptibly, the cabin is whisper-quiet, and the ride is plush and controlled. With 37 miles of EV range and 36 mpg in hybrid mode, daily running costs are extremely low if you charge at home. It&#x27;s also $8,000+ cheaper than most competitors here. The trade-off is driving engagement: the NX 450h+ is notably less sporty than the Volvo or Genesis, and it lacks DC fast-charge capability, meaning public top-ups on road trips are slow.</p>
         <div class="pros-cons">
@@ -524,8 +518,14 @@
       </div>
     </article>
     <article class="car-card" id="mercedes_glc_350e">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#2e7d32">PHEV</span>
+          <h2>Mercedes-Benz GLC 350e</h2>
+          <p class="specs">Base MSRP: $60,300 · 313 hp · 54 mi EV range · 36 mpg (hybrid)</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_GLC_350e.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/mercedes_glc_350e/2018 Mercedes-Benz GLC 350e.jpg"
@@ -550,13 +550,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#2e7d32">PHEV</span>
-          <h2>Mercedes-Benz GLC 350e</h2>
-          <p class="specs">Base MSRP: $60,300 · 313 hp · 54 mi EV range · 36 mpg (hybrid)</p>
+          
         </div>
         <p class="desc">The GLC 350e&#x27;s defining advantage is its 54-mile EV range — the longest of any PHEV compact SUV on sale, meaning most owners will rarely touch the gas tank for daily driving. The interior is classically Mercedes: beautifully appointed, with a large portrait infotainment screen and a cabin that feels more expensive than the price suggests. It&#x27;s not the fastest (0–60 in ~6s) and only supports Level 2 charging, but for someone who wants the flexibility of a PHEV with near-EV daily economics, the range figure is compelling. The brand&#x27;s cache and residual values are also strong.</p>
         <div class="pros-cons">
@@ -572,8 +566,14 @@
       </div>
     </article>
     <article class="car-card" id="volvo_xc60_t8">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#2e7d32">PHEV</span>
+          <h2>Volvo XC60 T8 Recharge</h2>
+          <p class="specs">Base MSRP: ~$57,050 · 455 hp · ~35 mi EV range · ~29 mpg (hybrid)</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:Volvo_XC60_T8_Ultra_(MY25)_interior.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/volvo_xc60_t8/Volvo XC60 T8 Ultra (MY25) interior.jpg"
@@ -598,13 +598,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#2e7d32">PHEV</span>
-          <h2>Volvo XC60 T8 Recharge</h2>
-          <p class="specs">Base MSRP: ~$57,050 · 455 hp · ~35 mi EV range · ~29 mpg (hybrid)</p>
+          
         </div>
         <p class="desc">The XC60 T8 is the sleeper performance car of this entire comparison. At 455 combined horsepower and a 4.5-second 0–60 time, it&#x27;s quicker than anything else here except the GV70 — and it does it with Scandinavian cool and understated styling. The interior is minimalist and beautifully crafted, with a portrait touchscreen and sustainably sourced materials. EV range (~35 miles) covers most daily commutes, and hybrid mode returns ~29 mpg. It&#x27;s also the most practical PHEV, with 25.4 cu ft of cargo space. Charging is Level 2 only, and hybrid-mode fuel economy trails the Lexus.</p>
         <div class="pros-cons">
@@ -629,8 +623,14 @@
     <div class="cars-list">
       
     <article class="car-card" id="lexus_nx_350h">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#7b5e00">HYBRID</span>
+          <h2>Lexus NX 350h</h2>
+          <p class="specs">Base MSRP: $45,470 · 240 hp · 40 mpg combined</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:Lexus_NX_350h_1.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/lexus_nx_350h/Lexus NX 350h 1.jpg"
@@ -655,13 +655,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#7b5e00">HYBRID</span>
-          <h2>Lexus NX 350h</h2>
-          <p class="specs">Base MSRP: $45,470 · 240 hp · 40 mpg combined</p>
+          
         </div>
         <p class="desc">The NX 350h is the pragmatic, no-fuss option — the car for someone who wants excellent fuel economy and rock-solid reliability without the complexity of plugging in. At 40 mpg combined, it&#x27;s the most fuel-efficient non-EV in this comparison, and Lexus&#x27;s reputation for long-term dependability is unmatched. The ride is smooth, the cabin is refined, and the pricing is the most accessible of the group by a wide margin. The downside is performance: at 240 hp and 7.5 seconds to 60 mph, it&#x27;s the slowest car here, and the CVT transmission can feel uninspiring. For drivers who prioritize economy and reliability over driving excitement, it&#x27;s a very strong choice.</p>
         <div class="pros-cons">
@@ -677,8 +671,14 @@
       </div>
     </article>
     <article class="car-card" id="bmw_x3">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#7b5e00">MILD HYBRID</span>
+          <h2>BMW X3 30 xDrive</h2>
+          <p class="specs">Base MSRP: $49,950 · 255 hp · 29 mpg combined</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:2024_BMW_X3_M50.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/bmw_x3/2024 BMW X3 M50.jpg"
@@ -696,13 +696,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#7b5e00">MILD HYBRID</span>
-          <h2>BMW X3 30 xDrive</h2>
-          <p class="specs">Base MSRP: $49,950 · 255 hp · 29 mpg combined</p>
+          
         </div>
         <p class="desc">The X3 is the driver&#x27;s choice among the non-plug-in options. BMW&#x27;s 48V mild-hybrid system adds a modest fuel economy boost (29 mpg) but the real draw is the chassis: balanced, responsive, and genuinely fun to steer. Of all the cars here, the X3 feels most like a sport sedan in SUV form — it rewards a driver who enjoys a twisty road. The interior is premium and practical, with 28.7 cu ft of cargo space. However, as a mild hybrid the fuel savings are modest (it burns more fuel than the Lexus), and the iDrive infotainment continues to set the standard for usability. Worth considering if driving feel matters more than running-cost optimization.</p>
         <div class="pros-cons">
@@ -727,8 +721,14 @@
     <div class="cars-list">
       
     <article class="car-card" id="acura_rdx">
-      <div class="card-gallery">
-        <div class="gallery" data-index="0">
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="background:#444444">YOUR CAR</span>
+          <h2>Acura RDX</h2>
+          <p class="specs">Base MSRP: ~$46,295 · 272 hp · ~27 mpg combined</p>
+        </div>
+        <div class="card-gallery">
+          <div class="gallery" data-index="0">
         <div class="slide active">
           <a href="https://commons.wikimedia.org/wiki/File:2019_Acura_RDX_rear_1.5.19.jpg" target="_blank" title="View on Wikimedia Commons">
             <img src="car_images/acura_rdx/2019 Acura RDX rear 1.5.19.jpg"
@@ -753,13 +753,7 @@
         <button class="prev" onclick="moveSlide(this,-1)">&#10094;</button>
         <button class="next" onclick="moveSlide(this,1)">&#10095;</button>
         <div class="dots"><span class="dot active" onclick="changeSlide(this,0)"></span><span class="dot" onclick="changeSlide(this,1)"></span><span class="dot" onclick="changeSlide(this,2)"></span></div></div>
-        
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <span class="tag" style="background:#444444">YOUR CAR</span>
-          <h2>Acura RDX</h2>
-          <p class="specs">Base MSRP: ~$46,295 · 272 hp · ~27 mpg combined</p>
+          
         </div>
         <p class="desc">Your current benchmark. The RDX remains one of the best all-rounders in the compact luxury SUV segment — it combines a sporty, engaging drive with a genuinely premium interior (the ELS Studio audio system is exceptional) at a price that undercuts most German rivals. The 2.0T turbocharged engine is willing and characterful. Its 27 mpg combined is respectable for a gas SUV but trails every other vehicle in this comparison on running costs. Upgrading to any of the vehicles above will bring meaningful improvements in either efficiency, performance, technology, or all three.</p>
         <div class="pros-cons">
